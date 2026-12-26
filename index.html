@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ungana Market - Ungana na muuzaji wako</title>
+<style>
+  body{font-family:Arial,sans-serif;margin:0;background:#f4f7fb;color:#102a43}
+  header{background:#0b5ed7;color:white;padding:24px 16px;text-align:center}
+  header h1{margin:0;font-size:32px}
+  header p{margin:6px 0 16px}
+  input{width:92%;max-width:520px;padding:13px;border:0;border-radius:25px;font-size:16px}
+  .categories{display:flex;gap:10px;justify-content:center;padding:16px}
+  .categories button{background:white;color:#0b5ed7;border:2px solid #0b5ed7;padding:10px 16px;border-radius:25px;font-weight:bold}
+  h2{padding:0 16px;color:#0b5ed7}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;padding:0 16px 20px}
+  .card{background:white;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px #0002}
+  .card img{width:100%;height:150px;object-fit:cover}
+  .card div{padding:12px}
+  .price{color:#0b5ed7;font-weight:bold;font-size:18px}
+  .seller{color:#627d98;font-size:14px}
+  .whatsapp{display:block;text-align:center;background:#25d366;color:white;text-decoration:none;padding:11px;border-radius:8px;font-weight:bold;margin-top:10px}
+  footer{background:#083b8a;color:white;text-align:center;padding:24px 16px}
+  footer a{background:white;color:#0b5ed7;padding:11px 18px;border-radius:25px;text-decoration:none;font-weight:bold}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Ungana Market</h1>
+  <p>Ungana na muuzaji wako</p>
+  <input placeholder="Tafuta gauni, viatu, sofa...">
+</header>
+
+<div class="categories">
+  <button>Nguo na Viatu</button>
+  <button>Samani za Kisasa</button>
+</div>
+
+<h2>Nguo na Viatu</h2>
+<section class="grid">
+  <article class="card">
+    <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600">
+    <div><h3>Gauni la Sherehe</h3><p class="price">Tsh 35,000</p>
+    <p class="seller">Amina Fashion, Sinza</p>
+    <a class="whatsapp" href="https://wa.me/255700000000?text=Habari,%20napenda%20Gauni%20la%20Sherehe">Agiza WhatsApp</a></div>
+  </article>
+
+  <article class="card">
+    <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=600">
+    <div><h3>Viatu vya Kisasa</h3><p class="price">Tsh 55,000</p>
+    <p class="seller">Juma Shoes, Kariakoo</p>
+    <a class="whatsapp" href="https://wa.me/255700000000?text=Habari,%20napenda%20viatu">Agiza WhatsApp</a></div>
+  </article>
+</section>
+
+<h2>Samani za Kisasa</h2>
+<section class="grid">
+  <article class="card">
+    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600">
+    <div><h3>Sofa ya Leather, Seti 7</h3><p class="price">Tsh 2,800,000</p>
+    <p class="seller">Royal Furniture, Mlimani City</p>
+    <a class="whatsapp" href="https://wa.me/255700000000?text=Habari,%20napenda%20Sofa%20ya%20Leather">Agiza WhatsApp</a></div>
+  </article>
+
+  <article class="card">
+    <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=600">
+    <div><h3>Kitanda cha Kisasa 6x6</h3><p class="price">Tsh 1,500,000</p>
+    <p class="seller">Home Style, Sinza</p>
+    <a class="whatsapp" href="https://wa.me/255700000000?text=Habari,%20napenda%20kitanda">Agiza WhatsApp</a></div>
+  </article>
+</section>
+
+<footer>
+  <p>Wewe ni muuzaji?</p>
+  <a href="https://wa.me/255700000000?text=Nataka%20kusajili%20duka%20langu%20Ungana%20Market">Sajili Duka Lako</a>
+</footer>
+
+</body>
+</html>
