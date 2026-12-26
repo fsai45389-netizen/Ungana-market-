@@ -9,9 +9,9 @@
   header{background:#0b5ed7;color:white;padding:24px 16px;text-align:center}
   header h1{margin:0;font-size:32px}
   header p{margin:6px 0 16px}
-  input{width:92%;max-width:520px;padding:13px;border:0;border-radius:25px;font-size:16px}
-  .categories{display:flex;gap:10px;justify-content:center;padding:16px}
-  .categories button{background:white;color:#0b5ed7;border:2px solid #0b5ed7;padding:10px 16px;border-radius:25px;font-weight:bold}
+  input{width:92%;max-width:520px;padding:13px;border:0;border-radius:25px;font-size:16px;box-sizing:border-box}
+  .categories{display:flex;gap:8px;justify-content:center;padding:16px;flex-wrap:wrap}
+  .categories button{background:white;color:#0b5ed7;border:2px solid #0b5ed7;padding:10px 14px;border-radius:25px;font-weight:bold}
   h2{padding:0 16px;color:#0b5ed7}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;padding:0 16px 20px}
   .card{background:white;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px #0002}
@@ -21,7 +21,9 @@
   .seller{color:#627d98;font-size:14px}
   .whatsapp{display:block;text-align:center;background:#25d366;color:white;text-decoration:none;padding:11px;border-radius:8px;font-weight:bold;margin-top:10px}
   footer{background:#083b8a;color:white;text-align:center;padding:24px 16px}
-  footer a{background:white;color:#0b5ed7;padding:11px 18px;border-radius:25px;text-decoration:none;font-weight:bold}
+  footer h2{color:white}
+  footer input{margin:6px 0}
+  footer button{background:white;color:#0b5ed7;padding:12px 22px;border:0;border-radius:25px;font-weight:bold;margin-top:10px}
 </style>
 </head>
 <body>
@@ -29,52 +31,83 @@
 <header>
   <h1>Ungana Market</h1>
   <p>Ungana na muuzaji wako</p>
-  <input placeholder="Tafuta gauni, viatu, sofa...">
+  <input id="search" onkeyup="searchProducts()" placeholder="Tafuta gauni, viatu, sofa...">
 </header>
 
 <div class="categories">
-  <button>Nguo na Viatu</button>
-  <button>Samani za Kisasa</button>
+  <button onclick="filterCategory('all')">Vyote</button>
+  <button onclick="filterCategory('nguo')">Nguo na Viatu</button>
+  <button onclick="filterCategory('samani')">Samani za Kisasa</button>
 </div>
 
-<h2>Nguo na Viatu</h2>
+<h2 id="title-nguo">Nguo na Viatu</h2>
 <section class="grid">
-  <article class="card">
+  <article class="card" data-category="nguo" data-name="gauni la sherehe nguo">
     <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600">
     <div><h3>Gauni la Sherehe</h3><p class="price">Tsh 35,000</p>
     <p class="seller">Amina Fashion, Sinza</p>
-    <a class="whatsapp" href="https://wa.me/255700000000?text=Habari,%20napenda%20Gauni%20la%20Sherehe">Agiza WhatsApp</a></div>
+    <a class="whatsapp" href="https://wa.me/255755593669?text=Habari,%20napenda%20Gauni%20la%20Sherehe">Agiza WhatsApp</a></div>
   </article>
 
-  <article class="card">
+  <article class="card" data-category="nguo" data-name="viatu vya kisasa">
     <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=600">
     <div><h3>Viatu vya Kisasa</h3><p class="price">Tsh 55,000</p>
     <p class="seller">Juma Shoes, Kariakoo</p>
-    <a class="whatsapp" href="https://wa.me/255700000000?text=Habari,%20napenda%20viatu">Agiza WhatsApp</a></div>
+    <a class="whatsapp" href="https://wa.me/255755593669?text=Habari,%20napenda%20viatu">Agiza WhatsApp</a></div>
   </article>
 </section>
 
-<h2>Samani za Kisasa</h2>
+<h2 id="title-samani">Samani za Kisasa</h2>
 <section class="grid">
-  <article class="card">
+  <article class="card" data-category="samani" data-name="sofa ya leather samani">
     <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600">
     <div><h3>Sofa ya Leather, Seti 7</h3><p class="price">Tsh 2,800,000</p>
     <p class="seller">Royal Furniture, Mlimani City</p>
-    <a class="whatsapp" href="https://wa.me/255700000000?text=Habari,%20napenda%20Sofa%20ya%20Leather">Agiza WhatsApp</a></div>
+    <a class="whatsapp" href="https://wa.me/255755593669?text=Habari,%20napenda%20Sofa%20ya%20Leather">Agiza WhatsApp</a></div>
   </article>
 
-  <article class="card">
+  <article class="card" data-category="samani" data-name="kitanda cha kisasa samani">
     <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=600">
     <div><h3>Kitanda cha Kisasa 6x6</h3><p class="price">Tsh 1,500,000</p>
     <p class="seller">Home Style, Sinza</p>
-    <a class="whatsapp" href="https://wa.me/255700000000?text=Habari,%20napenda%20kitanda">Agiza WhatsApp</a></div>
+    <a class="whatsapp" href="https://wa.me/255755593669?text=Habari,%20napenda%20kitanda">Agiza WhatsApp</a></div>
   </article>
 </section>
 
 <footer>
-  <p>Wewe ni muuzaji?</p>
-  <a href="https://wa.me/0755593669?text=Nataka%20kusajili%20duka%20langu%20Ungana%20Market">Sajili Duka Lako</a>
+  <h2>Sajili Duka Lako</h2>
+  <p>Wewe ni muuzaji? Jiunge na Ungana Market bure.</p>
+  <input id="shop" placeholder="Jina la duka"><br>
+  <input id="phone" placeholder="Namba ya WhatsApp"><br>
+  <input id="area" placeholder="Eneo, mfano Sinza"><br>
+  <input id="product" placeholder="Unauza nini?"><br>
+  <button onclick="registerSeller()">Tuma Usajili</button>
 </footer>
+
+<script>
+function searchProducts(){
+  let word=document.getElementById('search').value.toLowerCase();
+  document.querySelectorAll('.card').forEach(card=>{
+    card.style.display=card.dataset.name.includes(word)?'block':'none';
+  });
+}
+function filterCategory(category){
+  document.querySelectorAll('.card').forEach(card=>{
+    card.style.display=(category=='all'||card.dataset.category==category)?'block':'none';
+  });
+  document.getElementById('title-nguo').style.display=(category=='all'||category=='nguo')?'block':'none';
+  document.getElementById('title-samani').style.display=(category=='all'||category=='samani')?'block':'none';
+}
+function registerSeller(){
+  let shop=document.getElementById('shop').value;
+  let phone=document.getElementById('phone').value;
+  let area=document.getElementById('area').value;
+  let product=document.getElementById('product').value;
+  if(!shop||!phone){alert('Jaza jina la duka na namba ya WhatsApp');return;}
+  let msg='Habari Frank, nataka kusajili duka Ungana Market.\n\nDuka: '+shop+'\nNamba: '+phone+'\nEneo: '+area+'\nNauza: '+product;
+  window.open('https://wa.me/255755593669?text='+encodeURIComponent(msg));
+}
+</script>
 
 </body>
 </html>
